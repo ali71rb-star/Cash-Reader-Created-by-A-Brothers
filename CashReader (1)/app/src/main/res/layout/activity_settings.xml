@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Settings" android:textSize="28sp" android:textStyle="bold"
+            android:textColor="#1B5E20" android:layout_marginBottom="16dp" />
+
+        <TextView android:id="@+id/voiceLabel"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Select your voice: Female" android:textSize="18sp" android:textColor="#000000" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Select Voices" android:textSize="16sp" android:layout_marginTop="8dp" />
+
+        <Spinner android:id="@+id/voiceSpinner"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:contentDescription="Select Voices" />
+
+        <CheckBox android:id="@+id/autoFlashCheck"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:textSize="18sp"
+            android:text="Turn Flash On Automatically While Opening The App" />
+
+        <CheckBox android:id="@+id/ttsDefaultCheck"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:textSize="18sp"
+            android:text="TTS is Default" />
+
+        <Button android:id="@+id/testTtsButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="60dp" android:textSize="17sp"
+            android:text="Test TTS voice (100 rupees)" />
+
+        <Button android:id="@+id/testCustomButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="60dp" android:textSize="17sp"
+            android:text="Test custom voice" />
+
+        <Button android:id="@+id/aboutButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="60dp" android:textSize="17sp"
+            android:layout_marginTop="16dp" android:text="About" />
+
+    </LinearLayout>
+</ScrollView>
