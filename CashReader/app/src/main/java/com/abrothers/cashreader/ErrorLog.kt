@@ -1,0 +1,45 @@
+package com.abrothers.cashreader
+
+import android.content.Context
+import android.util.Log
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+/** Keeps a small text file of every error the app meets, so it can be copied from the Error Log screen. */
+object ErrorLog {
+    private const val FILE = "error_log.txt"
+    private const val MAX_BYTES = 200_000
+
+    private fun file(context: Context) = File(context.applicationContext.filesDir, FILE)
+
+    @Synchronized
+    fun add(context: Context, area: String, message: String) {
+        try {
+            Log.e("CashReader", "$area: $message")
+            val f = file(context)
+            if (f.exists() && f.length() > MAX_BYTES) {
+                val keep = f.readText().takeLast(MAX_BYTES / 2)
+                f.writeText(keep)
+            }
+            val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
+            f.appendText("[$time] $area\n$message\n\n")
+        } catch (_: Throwable) {
+            // logging must never crash the app
+        }
+    }
+
+    fun error(context: Context, area: String, t: Throwable) = add(context, area, Log.getStackTraceString(t))
+
+    @Synchronized
+    fun read(context: Context): String = try {
+        val f = file(context)
+        if (f.exists()) f.readText() else ""
+    } catch (_: Throwable) { "" }
+
+    @Synchronized
+    fun clear(context: Context) {
+        try { file(context).delete() } catch (_: Throwable) { }
+    }
+}
