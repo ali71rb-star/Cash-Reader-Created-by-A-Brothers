@@ -1,1 +1,4 @@
-No changes this is the first version. 
+1 Changed the About section
+2 Added a Tutorial in the About section to explain how to use this application
+3 Improved scanning
+4 Improved scanning for Samsung mobiles and made the application more stable
